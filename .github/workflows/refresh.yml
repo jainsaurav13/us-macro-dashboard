@@ -1,0 +1,41 @@
+name: Refresh dashboard data
+
+on:
+  schedule:
+    # 14:17 UTC = after the 8:30 a.m. ET BLS/BEA releases; 22:17 UTC = after Fed H.10/H.15 afternoon postings
+    - cron: "17 14,22 * * *"
+  workflow_dispatch: {}        # "Run workflow" button for a manual refresh
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download data and rebuild dashboard
+        run: python scripts/refresh.py
+
+      - name: Cross-check latest values against primary sources
+        env:
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}   # optional; free from bls.gov
+        run: python scripts/verify.py
+        continue-on-error: true    # a source being down should not block the refresh
+
+      - name: Commit refreshed data
+        run: |
+          git config user.name  "dashboard-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data docs evidence
+          git commit -m "Data refresh $(date -u '+%Y-%m-%d %H:%M UTC')" || echo "Nothing to commit"
+          git push

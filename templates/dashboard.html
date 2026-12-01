@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U.S. Economy Monitor</title>
+<script src="vendor/plotly.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f6f6f4;
+  --surface-1: #ffffff;
+  --border: #e3e3df;
+  --grid: #ececea;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --ref: #8a8a8a;
+  --good: #0a7a2a;
+  --warn: #b25e00;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #111111;
+    --surface-1: #191919;
+    --border: #2e2e2e;
+    --grid: #262626;
+    --text-primary: #efefef;
+    --text-secondary: #9c9c9c;
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --series-3: #00a888;
+    --ref: #7a7a7a;
+    --good: #3ccf62;
+    --warn: #f0a040;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111111; --surface-1: #191919; --border: #2e2e2e; --grid: #262626;
+  --text-primary: #efefef; --text-secondary: #9c9c9c;
+  --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --ref: #7a7a7a;
+  --good: #3ccf62; --warn: #f0a040;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text-primary);
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.wrap { max-width: 1280px; margin: 0 auto; padding: 24px 16px 48px; }
+header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.01em; }
+.question { margin: 0 0 16px; color: var(--text-secondary); max-width: 820px; }
+.question b { color: var(--text-primary); font-weight: 600; }
+.status {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;
+  background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
+}
+.status .k { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--text-secondary); }
+.status .v { font-size: 15px; font-weight: 600; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.pill { display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 12px; font-weight: 600; border: 1px solid currentColor; }
+.pill.ok { color: var(--good); } .pill.bad { color: var(--warn); }
+.controls { display: flex; gap: 8px; align-items: center; margin: 18px 0 12px; flex-wrap: wrap; }
+.controls span { color: var(--text-secondary); font-size: 13px; margin-right: 4px; }
+.controls button {
+  font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary);
+}
+.controls button[aria-pressed="true"] { border-color: var(--text-primary); font-weight: 600; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr)); gap: 16px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 16px 16px 12px; min-width: 0; }
+.card h2 { margin: 0; font-size: 16px; }
+.card .units { color: var(--text-secondary); font-size: 12.5px; margin-top: 2px; }
+.headline { display: flex; align-items: baseline; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+.headline .num { font-size: 26px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.headline .when { color: var(--text-secondary); font-size: 12.5px; }
+.headline .extra { color: var(--text-secondary); font-size: 12.5px; }
+.stale { color: var(--warn); font-weight: 600; font-size: 12px; }
+.plot { height: 260px; margin: 4px -6px 0; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--text-secondary); margin-top: 4px; }
+.legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+.legend i.dash { background: repeating-linear-gradient(90deg, var(--ref) 0 4px, transparent 4px 7px) !important; }
+dl.meta { display: grid; grid-template-columns: 112px 1fr; gap: 3px 10px; margin: 10px 0 0; font-size: 12.5px; }
+dl.meta dt { color: var(--text-secondary); }
+dl.meta dd { margin: 0; }
+dl.meta a { color: inherit; }
+details { margin-top: 8px; font-size: 12.5px; }
+details summary { cursor: pointer; color: var(--text-secondary); }
+table { border-collapse: collapse; margin-top: 6px; font-variant-numeric: tabular-nums; }
+th, td { padding: 2px 12px 2px 0; text-align: right; border-bottom: 1px solid var(--grid); }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--text-secondary); font-weight: 500; }
+footer { margin-top: 28px; color: var(--text-secondary); font-size: 12.5px; max-width: 900px; }
+footer a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>U.S. Economy Monitor</h1>
+    <p class="question"><b>Question:</b> Is the U.S. economy getting a "soft landing" — inflation back to the Fed's 2% target
+      without a recession? Watch inflation (chart 2) against growth and jobs (charts 1, 3, 4), and how
+      policy and markets are reacting (charts 5–8).</p>
+    <div class="status" id="status"></div>
+  </header>
+
+  <div class="controls" role="group" aria-label="Time range">
+    <span>Range</span>
+    <button data-range="all" aria-pressed="true">Since 2015</button>
+    <button data-range="5">Last 5 years</button>
+    <button data-range="2">Last 2 years</button>
+  </div>
+
+  <main class="grid" id="grid"></main>
+
+  <footer>
+    <p><b>How this updates.</b> A scheduled GitHub Actions job runs <code>scripts/refresh.py</code> twice a day
+      (14:17 and 22:17 UTC — after the 8:30 a.m. ET BLS/BEA releases and the afternoon Fed H.10/H.15 postings).
+      It downloads every series, recomputes the transformations and rebuilds this page.
+      <b>Last successful refresh</b> is when that job last completed with every series downloaded;
+      <b>latest observation</b> is the most recent period the source agency has published. They differ by design:
+      a refresh with no new release still succeeds and leaves the values unchanged.</p>
+    <p><b>Data access.</b> All series are retrieved from FRED (Federal Reserve Bank of St. Louis), which republishes
+      each agency's official release. The originating agency is named on every chart and each latest value is
+      cross-checked against that agency's own publication (see VERIFICATION.md).</p>
+  </footer>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const COLORS = ["--series-1", "--series-2", "--series-3"];
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+function fmtDate(d, freq) {
+  const [y, m, dd] = d.split("-");
+  if (freq.startsWith("Quarterly")) return `${y} Q${Math.floor((+m - 1) / 3) + 1}`;
+  if (freq.startsWith("Monthly")) return `${MONTHS[+m - 1]} ${y}`;
+  return `${MONTHS[+m - 1]} ${+dd}, ${y}`;
+}
+function fmtVal(v, c) {
+  const s = v.toLocaleString("en-US", { minimumFractionDigits: c.decimals, maximumFractionDigits: c.decimals });
+  return (c.kind === "bar" && v > 0 ? "+" : "") + s + c.suffix;
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch])); }
+
+function renderStatus() {
+  const ok = DATA.last_status === "SUCCESS";
+  document.getElementById("status").innerHTML = `
+    <div><div class="k">Last successful refresh</div><div class="v">${esc(DATA.last_success_utc || "never")}</div></div>
+    <div><div class="k">Last refresh attempt</div><div class="v">${esc(DATA.last_attempt_utc)}
+      <span class="pill ${ok ? "ok" : "bad"}">${ok ? "✓ success" : "! partial — some data stale"}</span></div></div>
+    <div><div class="k">Country · sample</div><div class="v">United States · ${DATA.sample_start.slice(0, 4)}–present</div></div>
+    <div><div class="k">Indicators</div><div class="v">${DATA.charts.length} charts, ${DATA.charts.reduce((a, c) => a + c.series.length, 0)} series</div></div>`;
+}
+
+function renderCards() {
+  const grid = document.getElementById("grid");
+  grid.innerHTML = "";
+  DATA.charts.forEach((c, i) => {
+    const s0 = c.series[0];
+    const last = s0.values[s0.values.length - 1];
+    const lastDate = s0.dates[s0.dates.length - 1];
+    // year-ago comparison for context
+    const yaIdx = s0.dates.findIndex(d => d >= (+lastDate.slice(0, 4) - 1) + lastDate.slice(4));
+    const ya = yaIdx >= 0 ? s0.values[yaIdx] : null;
+    const extra = c.series.length > 1
+      ? c.series.slice(1).map(s => `${esc(s.label)} ${fmtVal(s.values[s.values.length - 1], c)}`).join(" · ")
+      : (ya !== null ? `year earlier: ${fmtVal(ya, c)}` : "");
+    const legend = c.series.length > 1 || c.ref_line
+      ? `<div class="legend">${c.series.map((s, j) => `<span><i style="background:var(${COLORS[j]})"></i>${esc(s.label)}</span>`).join("")}
+         ${c.ref_line ? `<span><i class="dash"></i>${esc(c.ref_line.label)}</span>` : ""}</div>` : "";
+    const ids = c.series.map(s => `<a href="${s.fred_url}" target="_blank" rel="noopener">${s.id}</a>`).join(", ");
+    const rows = s0.dates.slice(-12).map((d, k, arr) => {
+      const idx = s0.dates.length - arr.length + k;
+      return `<tr><td>${fmtDate(d, c.frequency)}</td>${c.series.map(s => {
+        const j = s.dates.indexOf(d); return `<td>${j >= 0 ? fmtVal(s.values[j], c) : "–"}</td>`; }).join("")}</tr>`;
+    }).reverse().join("");
+    const card = document.createElement("section");
+    card.className = "card";
+    card.innerHTML = `
+      <h2>${i + 1}. ${esc(c.title)}</h2>
+      <div class="units">${esc(c.units)}</div>
+      <div class="headline">
+        <span class="num">${fmtVal(last, c)}</span>
+        <span class="when">${c.series.length > 1 ? esc(s0.label) + ", " : ""}${fmtDate(lastDate, c.frequency)}</span>
+        <span class="extra">${extra}</span>
+        ${c.stale ? '<span class="stale">⚠ stale — last download failed</span>' : ""}
+      </div>
+      <div class="plot" id="plot-${c.key}" role="img" aria-label="${esc(c.title)} chart"></div>
+      ${legend}
+      <dl class="meta">
+        <dt>Units</dt><dd>${esc(c.units)}</dd>
+        <dt>Frequency</dt><dd>${esc(c.frequency)}</dd>
+        <dt>Transformation</dt><dd>${esc(c.transform_note)}</dd>
+        <dt>Source</dt><dd><a href="${c.origin_url}" target="_blank" rel="noopener">${esc(c.origin)}</a>; retrieved via FRED (${ids})</dd>
+        <dt>Latest obs.</dt><dd>${c.series.length === 1
+          ? `<b>${fmtDate(c.latest_date, c.frequency)}</b> (${c.latest_date})`
+          : c.series.map(s => `${esc(s.label)}: <b>${fmtDate(s.dates[s.dates.length - 1], c.frequency)}</b>${
+              s.latest_raw.date !== s.dates[s.dates.length - 1] ? ` (index published to ${fmtDate(s.latest_raw.date, c.frequency)})` : ""}`).join("<br>")}</dd>
+      </dl>
+      <details><summary>Show last 12 observations</summary>
+        <table><thead><tr><th>Period</th>${c.series.map(s => `<th>${esc(s.label)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>
+      </details>`;
+    grid.appendChild(card);
+  });
+}
+
+let currentRange = "all";
+function xRange(c) {
+  const end = c.latest_date;
+  if (currentRange === "all") return [DATA.sample_start, end];
+  const d = new Date(end); d.setFullYear(d.getFullYear() - +currentRange);
+  return [d.toISOString().slice(0, 10), end];
+}
+
+function plotAll() {
+  const text = css("--text-secondary"), grid = css("--grid"), surface = css("--surface-1");
+  DATA.charts.forEach(c => {
+    const traces = c.series.map((s, j) => {
+      const color = css(COLORS[j]);
+      const hover = `${s.label}: %{customdata}<extra></extra>`;
+      const custom = s.values.map(v => fmtVal(v, c));
+      if (c.kind === "bar") {
+        let ys = s.values;
+        if (c.clip) ys = ys.map(v => Math.max(c.clip[0], Math.min(c.clip[1], v)));
+        return { type: "bar", x: s.dates, y: ys, customdata: custom, hovertemplate: hover,
+                 marker: { color, line: { width: 0 } } };
+      }
+      return { type: "scatter", mode: "lines", x: s.dates, y: s.values, customdata: custom, hovertemplate: hover,
+               line: { color, width: 2 } };
+    });
+    const shapes = [], annotations = [];
+    if (c.zero_line) shapes.push({ type: "line", xref: "paper", x0: 0, x1: 1, y0: 0, y1: 0, line: { color: text, width: 1 } });
+    if (c.ref_line) shapes.push({ type: "line", xref: "paper", x0: 0, x1: 1, y0: c.ref_line.y, y1: c.ref_line.y,
+                                  line: { color: css("--ref"), width: 1.5, dash: "dash" } });
+    if (c.clip) {
+      const s = c.series[0];
+      s.values.forEach((v, k) => {
+        if (v > c.clip[1] || v < c.clip[0]) {
+          const up = v > 0;
+          annotations.push({ x: s.dates[k], y: up ? c.clip[1] : c.clip[0], text: fmtVal(v, c), showarrow: false,
+            yshift: up ? 8 : -8, font: { size: 10, color: text }, textangle: 0 });
+        }
+      });
+      // label only the single most extreme off-scale value in each direction
+      const num = a => parseFloat(a.text.replace(/[^0-9.-]/g, ""));
+      const ups = annotations.filter(a => num(a) > 0).sort((a, b) => num(b) - num(a)).slice(0, 1);
+      const downs = annotations.filter(a => num(a) < 0).sort((a, b) => num(a) - num(b)).slice(0, 1);
+      annotations.length = 0; annotations.push(...ups, ...downs);
+      annotations.forEach(a => { a.text = (num(a) > 0 ? "▲ " : "▼ ") + a.text + " (off-scale)"; a.xanchor = "left"; a.xshift = 6; });
+    }
+    const layout = {
+      margin: { l: 48, r: 12, t: 8, b: 28 }, paper_bgcolor: surface, plot_bgcolor: surface,
+      font: { color: text, size: 11 }, showlegend: false, hovermode: "x unified", bargap: 0.15,
+      hoverlabel: { bgcolor: surface, bordercolor: grid, font: { color: css("--text-primary") } },
+      xaxis: { range: xRange(c), gridcolor: grid, linecolor: grid, zeroline: false, type: "date",
+               spikemode: "across", spikecolor: text, spikethickness: 1, spikedash: "dot" },
+      yaxis: { gridcolor: grid, zeroline: false, ticksuffix: c.suffix.trim() === "pp" ? "" : c.suffix.trim(),
+               range: c.clip ? [c.clip[0] * 1.12, c.clip[1] * 1.12] : undefined, autorange: c.clip ? false : true,
+               fixedrange: true },
+      shapes, annotations,
+    };
+    Plotly.react(`plot-${c.key}`, traces, layout, { displayModeBar: false, responsive: true });
+  });
+}
+
+document.querySelectorAll(".controls button").forEach(b => b.addEventListener("click", () => {
+  currentRange = b.dataset.range;
+  document.querySelectorAll(".controls button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  plotAll();
+}));
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", plotAll);
+
+renderStatus();
+renderCards();
+plotAll();
+</script>
+</body>
+</html>
