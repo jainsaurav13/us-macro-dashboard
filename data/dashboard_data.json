@@ -1,8 +1,8 @@
 {
  "country": "United States",
  "sample_start": "2015-01-01",
- "last_attempt_utc": "2026-12-01 05:16:36 UTC",
- "last_success_utc": "2026-12-01 05:16:36 UTC",
+ "last_attempt_utc": "2026-12-01 05:23:03 UTC",
+ "last_success_utc": "2026-12-01 05:23:03 UTC",
  "last_status": "SUCCESS",
  "failures": [],
  "charts": [
