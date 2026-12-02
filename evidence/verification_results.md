@@ -1,4 +1,4 @@
-# Automated verification run — 2026-12-01 05:23:03 UTC
+# Automated verification run — 2026-12-02 12:32:30 UTC
 
 | Series | Primary source | Obs. date | Dashboard (FRED) | Primary source | Status |
 |---|---|---|---|---|---|
@@ -8,8 +8,8 @@
 | `CPILFESL` | BLS | 2026-10-01 | 339.9 | 339.9 | **MATCH** |
 | `UNRATE` | BLS | 2026-10-01 | 4.1 | 4.1 | **MATCH** |
 | `PAYEMS` | BLS | 2026-10-01 | 159293.0 | 159293.0 | **MATCH** |
-| `DFF` | Federal Reserve Board (H.15) | 2026-11-27 | 3.88 | 3.88 | **MATCH** |
-| `T10Y2Y` | U.S. Treasury | 2026-11-30 | 0.19 | 0.19 | **MATCH** |
+| `DFF` | Federal Reserve Board (H.15) | 2026-11-30 | 3.89 | 3.89 | **MATCH** |
+| `T10Y2Y` | U.S. Treasury | 2026-11-30 | 0.19 | — | **NOT CHECKED** |
 | `DTWEXBGS` | Federal Reserve Board (H.10) | 2026-11-27 | 123.9881 | 123.9881 | **MATCH** |
 | `DEXUSEU` | Federal Reserve Board (H.10) | 2026-11-23 | 1.0894 | 1.0894 | **MATCH** |
 
@@ -22,6 +22,6 @@ Source detail:
 - `UNRATE`: https://data.bls.gov/timeseries/LNS14000000
 - `PAYEMS`: https://data.bls.gov/timeseries/CES0000000001
 - `DFF`: Fed H.15 Data Download Program, series RIFSPFF_N.D
-- `T10Y2Y`: Treasury daily par yield curve CSV (11/30/2026: 10 Yr 4.93 − 2 Yr 4.74)
+- `T10Y2Y`: HTTPError: HTTP Error 404: Not Found
 - `DTWEXBGS`: https://www.federalreserve.gov/releases/h10/current/default.htm  (row '1) BROAD', 2026-11-27)
 - `DEXUSEU`: https://www.federalreserve.gov/releases/h10/current/default.htm  (row '*EMU MEMBERS', 2026-11-23)

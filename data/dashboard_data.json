@@ -1,8 +1,8 @@
 {
  "country": "United States",
  "sample_start": "2015-01-01",
- "last_attempt_utc": "2026-12-01 05:23:03 UTC",
- "last_success_utc": "2026-12-01 05:23:03 UTC",
+ "last_attempt_utc": "2026-12-02 12:32:30 UTC",
+ "last_success_utc": "2026-12-02 12:32:30 UTC",
  "last_status": "SUCCESS",
  "failures": [],
  "charts": [
@@ -1686,8 +1686,8 @@
      "transform": "level",
      "fred_url": "https://fred.stlouisfed.org/series/DFF",
      "latest_raw": {
-      "date": "2026-11-27",
-      "value": 3.88
+      "date": "2026-11-30",
+      "value": 3.89
      },
      "dates": [
       "2015-01-01",
@@ -6038,7 +6038,10 @@
       "2026-11-24",
       "2026-11-25",
       "2026-11-26",
-      "2026-11-27"
+      "2026-11-27",
+      "2026-11-28",
+      "2026-11-29",
+      "2026-11-30"
      ],
      "values": [
       0.06,
@@ -10389,12 +10392,15 @@
       3.88,
       3.88,
       3.88,
-      3.88
+      3.88,
+      3.88,
+      3.88,
+      3.89
      ]
     }
    ],
    "stale": false,
-   "latest_date": "2026-11-27"
+   "latest_date": "2026-11-30"
   },
   {
    "key": "curve",
