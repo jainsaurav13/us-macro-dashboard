@@ -1,4 +1,4 @@
-# Automated verification run — 2026-12-02 12:32:30 UTC
+# Automated verification run — 2026-12-03 16:41:25 UTC
 
 | Series | Primary source | Obs. date | Dashboard (FRED) | Primary source | Status |
 |---|---|---|---|---|---|
@@ -8,8 +8,8 @@
 | `CPILFESL` | BLS | 2026-10-01 | 339.9 | 339.9 | **MATCH** |
 | `UNRATE` | BLS | 2026-10-01 | 4.1 | 4.1 | **MATCH** |
 | `PAYEMS` | BLS | 2026-10-01 | 159293.0 | 159293.0 | **MATCH** |
-| `DFF` | Federal Reserve Board (H.15) | 2026-11-30 | 3.89 | 3.89 | **MATCH** |
-| `T10Y2Y` | U.S. Treasury | 2026-11-30 | 0.19 | — | **NOT CHECKED** |
+| `DFF` | Federal Reserve Board (H.15) | 2026-12-01 | 3.89 | 3.89 | **MATCH** |
+| `T10Y2Y` | U.S. Treasury | 2026-12-02 | 0.21 | — | **NOT CHECKED** |
 | `DTWEXBGS` | Federal Reserve Board (H.10) | 2026-11-27 | 123.9881 | 123.9881 | **MATCH** |
 | `DEXUSEU` | Federal Reserve Board (H.10) | 2026-11-23 | 1.0894 | 1.0894 | **MATCH** |
 
