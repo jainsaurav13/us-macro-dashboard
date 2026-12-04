@@ -8,3 +8,4 @@ refresh_utc,status,series_ok,series_failed,seconds,series_with_new_data,latest_o
 2026-12-02 12:32:30 UTC,SUCCESS,10,0,2.2,DFF,gdp=2026-07-01; inflation=2026-10-01; unrate=2026-10-01; payrolls=2026-10-01; policy=2026-11-30; curve=2026-11-30; dollar=2026-11-27; eurusd=2026-11-23,
 2026-12-03 16:41:25 UTC,SUCCESS,10,0,5.0,DFF T10Y2Y,gdp=2026-07-01; inflation=2026-10-01; unrate=2026-10-01; payrolls=2026-10-01; policy=2026-12-01; curve=2026-12-02; dollar=2026-11-27; eurusd=2026-11-23,
 2026-12-04 11:06:07 UTC,SUCCESS,10,0,1.5,DFF T10Y2Y,gdp=2026-07-01; inflation=2026-10-01; unrate=2026-10-01; payrolls=2026-10-01; policy=2026-12-02; curve=2026-12-03; dollar=2026-11-27; eurusd=2026-11-23,
+2026-12-04 22:03:48 UTC,SUCCESS,10,0,3.1,UNRATE PAYEMS DFF T10Y2Y,gdp=2026-07-01; inflation=2026-10-01; unrate=2026-11-01; payrolls=2026-11-01; policy=2026-12-03; curve=2026-12-04; dollar=2026-11-27; eurusd=2026-11-23,
