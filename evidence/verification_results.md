@@ -1,4 +1,4 @@
-# Automated verification run — 2026-12-07 03:36:07 UTC
+# Automated verification run — 2026-12-09 00:50:02 UTC
 
 | Series | Primary source | Obs. date | Dashboard (FRED) | Primary source | Status |
 |---|---|---|---|---|---|
@@ -8,10 +8,10 @@
 | `CPILFESL` | BLS | 2026-10-01 | 339.9 | 339.9 | **MATCH** |
 | `UNRATE` | BLS | 2026-11-01 | 4.0 | 4.0 | **MATCH** |
 | `PAYEMS` | BLS | 2026-11-01 | 159209.0 | 159209.0 | **MATCH** |
-| `DFF` | Federal Reserve Board (H.15) | 2026-12-03 | 3.89 | 3.89 | **MATCH** |
-| `T10Y2Y` | U.S. Treasury | 2026-12-04 | 0.22 | — | **NOT CHECKED** |
-| `DTWEXBGS` | Federal Reserve Board (H.10) | 2026-11-27 | 123.9881 | 123.9881 | **MATCH** |
-| `DEXUSEU` | Federal Reserve Board (H.10) | 2026-11-23 | 1.0894 | 1.0894 | **MATCH** |
+| `DFF` | Federal Reserve Board (H.15) | 2026-12-07 | 3.89 | 3.89 | **MATCH** |
+| `T10Y2Y` | U.S. Treasury | 2026-12-08 | 0.18 | 0.18 | **MATCH** |
+| `DTWEXBGS` | Federal Reserve Board (H.10) | 2026-12-04 | 124.5892 | 124.5892 | **MATCH** |
+| `DEXUSEU` | Federal Reserve Board (H.10) | 2026-12-04 | 1.0841 | 1.0841 | **MATCH** |
 
 Source detail:
 
@@ -22,6 +22,6 @@ Source detail:
 - `UNRATE`: https://data.bls.gov/timeseries/LNS14000000
 - `PAYEMS`: https://data.bls.gov/timeseries/CES0000000001
 - `DFF`: Fed H.15 Data Download Program, series RIFSPFF_N.D
-- `T10Y2Y`: StopIteration: 
-- `DTWEXBGS`: https://www.federalreserve.gov/releases/h10/current/default.htm  (row '1) BROAD', 2026-11-27)
-- `DEXUSEU`: https://www.federalreserve.gov/releases/h10/current/default.htm  (row '*EMU MEMBERS', 2026-11-23)
+- `T10Y2Y`: Treasury daily par yield curve CSV (12/08/2026: 10 Yr 5.01 − 2 Yr 4.83)
+- `DTWEXBGS`: https://www.federalreserve.gov/releases/h10/current/default.htm  (row '1) BROAD', 2026-12-04)
+- `DEXUSEU`: https://www.federalreserve.gov/releases/h10/current/default.htm  (row '*EMU MEMBERS', 2026-12-04)
