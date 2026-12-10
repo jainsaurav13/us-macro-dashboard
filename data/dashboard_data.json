@@ -1,8 +1,8 @@
 {
  "country": "United States",
  "sample_start": "2015-01-01",
- "last_attempt_utc": "2026-12-09 00:50:02 UTC",
- "last_success_utc": "2026-12-09 00:50:02 UTC",
+ "last_attempt_utc": "2026-12-10 05:05:23 UTC",
+ "last_success_utc": "2026-12-10 05:05:23 UTC",
  "last_status": "SUCCESS",
  "failures": [],
  "charts": [
@@ -1690,7 +1690,7 @@
      "transform": "level",
      "fred_url": "https://fred.stlouisfed.org/series/DFF",
      "latest_raw": {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "value": 3.89
      },
      "dates": [
@@ -6052,7 +6052,8 @@
       "2026-12-04",
       "2026-12-05",
       "2026-12-06",
-      "2026-12-07"
+      "2026-12-07",
+      "2026-12-08"
      ],
      "values": [
       0.06,
@@ -10413,12 +10414,13 @@
       3.89,
       3.89,
       3.89,
+      3.89,
       3.89
      ]
     }
    ],
    "stale": false,
-   "latest_date": "2026-12-07"
+   "latest_date": "2026-12-08"
   },
   {
    "key": "curve",
@@ -10439,8 +10441,8 @@
      "transform": "level",
      "fred_url": "https://fred.stlouisfed.org/series/T10Y2Y",
      "latest_raw": {
-      "date": "2026-12-08",
-      "value": 0.18
+      "date": "2026-12-09",
+      "value": 0.14
      },
      "dates": [
       "2015-01-02",
@@ -13426,7 +13428,8 @@
       "2026-12-03",
       "2026-12-04",
       "2026-12-07",
-      "2026-12-08"
+      "2026-12-08",
+      "2026-12-09"
      ],
      "values": [
       1.46,
@@ -16412,12 +16415,13 @@
       0.22,
       0.22,
       0.22,
-      0.18
+      0.18,
+      0.14
      ]
     }
    ],
    "stale": false,
-   "latest_date": "2026-12-08"
+   "latest_date": "2026-12-09"
   },
   {
    "key": "dollar",
